@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Purepeople – Carousel Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+body{
+  color:#fff;
+  overflow-x:hidden;
+  background: linear-gradient(120deg,#00b36b,#00ff66,#004d33);
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(25px);
+  z-index:1000;
+}
+header i{font-size:22px;cursor:pointer;}
+.logo img{height:36px;}
+
+/* ================= PARTICULES ================= */
+#particles{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  top:0; left:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.particle{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:rgba(0,255,0,0.6);
+  border-radius:50%;
+  animation:float 10s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0) translateX(0);}
+  50%{transform:translateY(-500px) translateX(200px);}
+  100%{transform:translateY(-1000px) translateX(-200px);}
+}
+
+/* ================= CAROUSEL 3D ================= */
+.hero{
+  height:100vh; display:flex; align-items:center; justify-content:center; padding-top:70px; position:relative; z-index:1;
+}
+.carousel3d{
+  width:95%; max-width:1500px; height:80vh;
+  perspective:2500px; position:relative; overflow:hidden;
+  z-index:2;
+}
+.carousel-track{
+  width:100%; height:100%;
+  position:absolute; top:0; left:0;
+  transform-style:preserve-3d; transition:transform 2s ease;
+}
+.carousel-track img{
+  width:80%; height:90%;
+  object-fit:contain;
+  border-radius:30px;
+  position:absolute; top:5%; left:10%;
+  box-shadow:0 40px 120px rgba(0,0,0,0.6);
+  transition: transform 2s ease, opacity 2s ease;
+  opacity:0.3;
+}
+.carousel-light{
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:90%; height:30px; display:flex; justify-content:space-around;
+  z-index:3;
+}
+.light{
+  width:15px; height:15px; border-radius:50%;
+  background:rgba(0,198,255,0.8);
+  box-shadow:0 0 20px rgba(0,198,255,0.8),0 0 40px rgba(0,198,255,0.6);
+  animation:blink 2s infinite ease-in-out;
+}
+.light:nth-child(2){animation-delay:0.3s;}
+.light:nth-child(3){animation-delay:0.6s;}
+.light:nth-child(4){animation-delay:0.9s;}
+.light:nth-child(5){animation-delay:1.2s;}
+@keyframes blink{
+  0%,100%{opacity:0.2; transform:scale(0.8);}
+  50%{opacity:1; transform:scale(1.2);}
+}
+
+/* ================= BARRES ANIMÉES ================= */
+.animated-bar-container{
+  width:100%; display:flex; justify-content:center; align-items:center;
+  margin:50px 0; position:relative; z-index:2;
+}
+.animated-bar{
+  width:90%; max-width:1400px; height:70px; border-radius:35px;
+  background:linear-gradient(270deg,#00c6ff,#007bff,#00ffff,#00c6ff);
+  background-size:400% 100%;
+  animation:barMove 5s linear infinite;
+  display:flex; justify-content:center; align-items:center;
+  position:relative;
+}
+.animated-bar h2{
+  position:absolute; z-index:2; font-size:36px; font-weight:700;
+  color:#fff; letter-spacing:2px;
+}
+@keyframes barMove{
+  0%{background-position:0% 0%;}
+  100%{background-position:400% 0%;}
+}
+
+/* ================= CARTES ACTUALITÉS STYLE APPLE ================= */
+.section-wrapper{
+  width:90%; max-width:1200px; margin:50px auto;
+  display:flex; justify-content:center; align-items:center;
+  flex-direction:row;
+  flex-wrap:wrap;
+  gap:30px;
+  position:relative; z-index:2;
+}
+.section-product{
+  width:300px;
+  display:flex; flex-direction:column; align-items:center;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  border-radius:25px;
+  padding:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.4);
+  transition:all 0.5s ease;
+  cursor:pointer;
+}
+.section-product:hover{
+  transform:translateY(-10px);
+  box-shadow:0 25px 50px rgba(0,0,0,0.6);
+}
+.section-product img{
+  width:100%;
+  border-radius:20px;
+}
+.product-name{
+  font-size:22px;
+  font-weight:700;
+  margin-top:15px;
+  text-align:center;
+}
+.product-desc{
+  font-size:16px;
+  text-align:center;
+  margin-top:10px;
+  color:#e0ffe0;
+}
+@media(max-width:900px){
+  .section-wrapper{flex-direction:column; align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <i class="fas fa-bars"></i>
+  <div class="logo">
+    <img src="https://image.noelshack.com/fichiers/2025/52/2/1766481853-logo-brand-main-dc58c8f3.png">
+  </div>
+  <div>
+    <i class="fas fa-envelope"></i>
+    <i class="fas fa-search" style="margin-left:25px"></i>
+  </div>
+</header>
+
+<!-- PARTICULES -->
+<div id="particles"></div>
+
+<!-- CAROUSEL 3D -->
+<section class="hero">
+  <div class="carousel3d">
+    <div class="carousel-track">
+      <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486110-fb-img-1766486078488.jpg">
+      <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486335-fb-img-1766486072806.jpg">
+      <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486369-fb-img-1766486066006.jpg">
+    </div>
+    <div class="carousel-light">
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BARRE ANIMÉE NOS ARTICLES -->
+<div class="animated-bar-container">
+  <div class="animated-bar">
+    <h2>ACTUALITÉS</h2>
+  </div>
+</div>
+
+<!-- CARTES ACTUALITÉS -->
+<div class="section-wrapper">
+  <div class="section-product">
+    <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486541-fb-img-1766486531985.jpg">
+    <div class="product-name">Regard moderne</div>
+    <div class="product-desc">Le people version premium avec animation et encadré.</div>
+  </div>
+  <div class="section-product">
+    <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486588-fb-img-1766486517413.jpg">
+    <div class="product-name">Visuel immersif</div>
+    <div class="product-desc">Cartes encadrées, texte stylé et animation smooth.</div>
+  </div>
+  <div class="section-product">
+    <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486611-fb-img-1766486503794.jpg">
+    <div class="product-name">Signature Purepeople</div>
+    <div class="product-desc">Chaque image avec sa description encadrée, animée.</div>
+  </div>
+</div>
+
+<!-- BARRE ANIMÉE NEW ACTUALITÉS -->
+<div class="animated-bar-container">
+  <div class="animated-bar">
+    <h2> NEWS</h2>
+  </div>
+</div>
+
+<!-- CARTES NEW ACTUALITÉS -->
+<div class="section-wrapper">
+  <div class="section-product">
+    <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486900-fb-img-1766486890026.jpg">
+    <div class="product-name">News exclusive</div>
+    <div class="product-desc">Nouvelle actualité avec style Apple et animation.</div>
+  </div>
+  <div class="section-product">
+    <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486935-fb-img-1766486879263.jpg">
+    <div class="product-name">Breaking story</div>
+    <div class="product-desc">Texte stylé, hover smooth, premium design.</div>
+  </div>
+  <div class="section-product">
+    <img src="https://image.noelshack.com/fichiers/2025/52/2/1766486956-fb-img-1766486867413.jpg">
+    <div class="product-name">Événement spécial</div>
+    <div class="product-desc">Chaque carte animée avec blur et effet premium.</div>
+  </div>
+</div>
+
+<script>
+/* ================= CAROUSEL 3D ================= */
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const slideCount = slides.length;
+let currentIndex = 0;
+
+function arrangeSlides(){
+  const angle = 360 / slideCount;
+  slides.forEach((slide,i)=>{
+    const rotation = angle * i;
+    slide.style.transform = `rotateY(${rotation}deg) translateZ(650px)`;
+    slide.style.opacity = "1";
+  });
+}
+arrangeSlides();
+
+function rotateCarousel(){
+  currentIndex = (currentIndex+1)%slideCount;
+  const angle = 360 / slideCount;
+  track.style.transform = `translateZ(-650px) rotateY(${-angle*currentIndex}deg)`;
+}
+setInterval(rotateCarousel, 6000);
+
+/* ================= SCROLL ANIMATION ================= */
+const sections = document.querySelectorAll('.section-product');
+window.addEventListener('scroll',()=>{
+  sections.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight -100){
+      el.classList.add('show');
+    }
+  });
+});
+
+/* ================= PARTICULES ================= */
+const particlesContainer = document.getElementById('particles');
+const particleCount = 50;
+for(let i=0;i<particleCount;i++){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  p.style.left = Math.random()*100 + "%";
+  p.style.top = Math.random()*100 + "%";
+  p.style.animationDuration = (5+Math.random()*10)+"s";
+  p.style.width = 5+Math.random()*5+"px";
+  p.style.height = 5+Math.random()*5+"px";
+  particlesContainer.appendChild(p);
+}
+</script>
+
+</body>
+</html>
